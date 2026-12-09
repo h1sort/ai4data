@@ -1,0 +1,8 @@
+{"id": "H01", "kind": "paraphrase", "question": "¿Cada cuántos días regresa a comprar un cliente, en promedio?", "expected": ["Días entre compras · Marketing"], "ambiguous": false, "answer": 29.0, "answerable": true}
+{"id": "H02", "kind": "paraphrase", "question": "¿Cuántos clientes nunca han pagado con nada que no sea efectivo?", "expected": ["Clientes solo efectivo · Riesgo"], "ambiguous": false, "answer": 4, "answerable": true}
+{"id": "H03", "kind": "paraphrase", "question": "¿Cuántos días tarda en promedio un cliente que se registró este año en estrenarse comprando?", "expected": ["Tiempo a primera compra · Marketing"], "ambiguous": false, "answer": 25.3, "answerable": true}
+{"id": "H04", "kind": "exact", "question": "¿Cuál es la retención trimestral, en porcentaje?", "expected": ["Retención trimestral · Marketing"], "ambiguous": false, "answer": 81.1, "answerable": true}
+{"id": "H05", "kind": "exact", "question": "¿Cuántos clientes inactivos hay?", "expected": ["Cliente inactivo · Marketing"], "ambiguous": false, "answer": 24, "answerable": true}
+{"id": "H06", "kind": "paraphrase", "question": "Sin IVA, ¿cuánto nos deja en promedio cada uno de los clientes registrados, compre o no, en MXN?", "expected": ["Ingreso por cliente · Finanzas"], "ambiguous": false, "answer": 4570.45, "answerable": true}
+{"id": "H07", "kind": "exact", "question": "¿Cuál fue el mejor mes para Operaciones?", "expected": ["Mejor mes · Operaciones"], "ambiguous": false, "answer": "2026-02", "answerable": true}
+{"id": "H08", "kind": "exact", "question": "¿Cuántos clientes de alto valor hay según Riesgo?", "expected": ["Cliente de alto valor · Riesgo"], "ambiguous": false, "answer": 1, "answerable": true}
