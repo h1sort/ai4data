@@ -142,21 +142,25 @@
           <p class="num">03</p>
           <h3>Chat e ingeniería de prompts para datos</h3>
           <ul class="bullets small">
-            <li>El prompt como artefacto versionado y medido.</li>
-            <li>Esquema, diccionario y ejemplos como contexto para text-to-SQL.</li>
-            <li>Ante dos definiciones de "cliente activo", el modelo pregunta en vez de escoger.</li>
+            <li>El prompt como archivo con versión, hash y marcador: cuatro versiones, cada una medida.</li>
+            <li>Esquema, diccionario y ejemplos como contexto para text-to-SQL. El diccionario lleva las preguntas claras de 83% a 100%; los ejemplos no movieron la exactitud.</li>
+            <li>Ante dos definiciones de "revenue" o "cliente activo", el modelo escogía una en silencio. Con una regla y un schema que permite preguntar, pregunta, y no pregunta de más.</li>
+            <li>Seis preguntas que el prompt nunca vio: de 100% a 83%. Una regla cubre la ambigüedad que anticipaste.</li>
           </ul>
-          <p class="deliv"><span class="label">Entregable</span> prompt v1 medido en el marcador</p>
+          <p class="deliv"><span class="label">Entregable</span> tu prompt, con su marcador y una pregunta nueva</p>
+          <p class="deck-link"><a class="link" href="/ai4data/03/">Láminas de la sesión <span aria-hidden="true">→</span></a></p>
         </article>
         <article class="session">
           <p class="num">04</p>
           <h3>Introducción a RAG para datos</h3>
           <ul class="bullets small">
-            <li>RAG recupera definiciones y documentos, nunca totales.</li>
-            <li>Chunking, embeddings y búsqueda híbrida sobre diccionarios y tickets.</li>
-            <li>Medir la recuperación antes que la respuesta.</li>
+            <li>RAG trae definiciones; SQL trae números. Un catálogo de métricas que crece de 90 a 2,000 y a 10,000.</li>
+            <li>Cuatro buscadores medidos: BM25, embeddings, híbrido y un agente con grep. Con 10,000 métricas, el agente trajo la definición correcta en 36 de 36 preguntas; la mejor búsqueda de una pasada, en 71%.</li>
+            <li>Meter todo el catálogo en el prompt: con 2,000 acierta, a $0.21 por pregunta; con 10,000 no cabe.</li>
+            <li>Medir la recuperación antes que la respuesta, y con preguntas que no escribiste.</li>
           </ul>
-          <p class="deliv"><span class="label">Entregable</span> índice + tasa de acierto de recuperación</p>
+          <p class="deliv"><span class="label">Entregable</span> tu buscador, con su acierto en preguntas visibles y ocultas</p>
+          <p class="deck-link"><a class="link" href="/ai4data/04/">Láminas de la sesión <span aria-hidden="true">→</span></a></p>
         </article>
       </div>
     </section>
