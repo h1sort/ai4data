@@ -39,7 +39,7 @@ uv run sesiones/04/lab-rag/score_retrieval.py --retriever agent --size 10k --que
 uv run sesiones/04/lab-rag/score_rag.py --retriever hybrid --size 2k
 uv run sesiones/04/lab-rag/compare.py
 ```
-Opciones comunes: `--size 2k|10k`, `--k 5`, `--questions R01,R05`, `--golden caso/metrics/hidden_04.jsonl`, `--trace`, `--runs 2`, `--no-thinking`, `--model`, `--price-in` / `--price-out`. `score_rag.py --retriever stuff` mete el catálogo completo en el prompt: ~125 mil tokens por pregunta con 2k. No lo corras en loop.
+Opciones comunes: `--size 2k|10k`, `--k 5`, `--questions R01,R05`, `--golden caso/metrics/hidden_04.jsonl`, `--trace`, `--runs 2`, `--no-thinking`, `--model`, `--price-in` / `--price-out`. `score_rag.py --retriever stuff` mete el catálogo completo en el prompt: 415 mil tokens (~US$0.21) por pregunta con 2k; con 10k no cabe en la ventana. No lo corras en loop.
 
 ## Entregable · tu buscador, con su acierto
 1. Tu mejor versión de `lab-rag/mine.py` (viene igual al BM25 base: gánale sin tocar preguntas ni catálogo).

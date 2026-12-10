@@ -31,9 +31,9 @@
         <div class="t-label">caso/metrics · lo que pasa en cualquier empresa con datos</div>
         <h2 class="t-title">El catálogo crece</h2>
         <div class="cr">
-          <div><div class="t-label">Escritas a mano · certificadas</div><div class="n">90</div><p>~4 mil tokens. Cabe en el prompt, como el diccionario de la sesión 03.</p></div>
-          <div data-step="1"><div class="t-label">Catálogo 2k</div><div class="n">2,000</div><p>~124 mil tokens por pregunta si lo mandas completo.</p></div>
-          <div data-step="2"><div class="t-label">Catálogo 10k</div><div class="n">10,000</div><p>~636 mil tokens. Ya no es un prompt: es un libro.</p></div>
+          <div><div class="t-label">Escritas a mano · certificadas</div><div class="n">90</div><p>~14 mil tokens. Cabe en el prompt, como el diccionario de la sesión 03.</p></div>
+          <div data-step="1"><div class="t-label">Catálogo 2k</div><div class="n">2,000</div><p>415 mil tokens por pregunta si lo mandas completo.</p></div>
+          <div data-step="2"><div class="t-label">Catálogo 10k</div><div class="n">10,000</div><p>~2.2 millones de tokens. Ya no cabe en la ventana del modelo.</p></div>
         </div>
         <div class="fam" data-step="3">
           <div class="k">certificada</div><div class="v">Cliente activo · Marketing <span class="mono">MET-00035</span></div>
@@ -42,11 +42,11 @@
           <div class="k">obsoleta</div><div class="v">Run rate anual (versión 2023) · Finanzas</div>
         </div>`,
       notes: `
-        <p>El diccionario de la sesión tres tenía un puñado de métricas. Hoy empezamos con noventa, escritas a mano, cada una con su SQL verificado y su dueño: las certificadas. Cuatro mil tokens; todavía caben.</p>
+        <p>El diccionario de la sesión tres tenía un puñado de métricas. Hoy empezamos con noventa, escritas a mano, cada una con su SQL verificado y su dueño: las certificadas. Catorce mil tokens; todavía caben.</p>
         <p class="dir">[Clic.]</p>
-        <p>Pero los catálogos de verdad no se quedan en noventa. Cada equipo registra su corte, cada área su versión. Dos mil métricas: ciento veinticuatro mil tokens.</p>
+        <p>Pero los catálogos de verdad no se quedan en noventa. Cada equipo registra su corte, cada área su versión. Dos mil métricas: cuatrocientos quince mil tokens.</p>
         <p class="dir">[Clic.]</p>
-        <p>Diez mil: seiscientos treinta y seis mil tokens. Eso ya no es un prompt.</p>
+        <p>Diez mil: unos dos millones doscientos mil tokens. La ventana del modelo es de un millón. Eso ya no es un prompt.</p>
         <p class="dir">[Clic.]</p>
         <p>Y lo que crece no es ruido al azar. Son cortes, la misma medida por región, comercio y mes. Son variantes: "cliente activo" tiene en el catálogo de 2k ciento cuarenta métricas con "activo" en el nombre, y solo dos certificadas. Y son versiones viejas que nadie borró. Así se ve un catálogo real.</p>
         <p class="dir">[¿? al chat: "en su trabajo, ¿cuántas definiciones de cliente activo conocen?"]</p>`,
@@ -61,18 +61,18 @@
         <h2 class="t-title">¿Y si se lo mando todo?</h2>
         <p class="predict" data-step-hide="1">Las 2,000 métricas completas en el prompt, en cada pregunta. ¿Qué pasa con la exactitud, el costo y la latencia?</p>
         <div class="mt" data-step="1">
-          <div><div class="t-label">Tokens de entrada por pregunta</div><div class="n">~125k</div><p>Contra ~2 mil buscando antes. 60 veces más.</p></div>
-          <div><div class="t-label">Costo por pregunta</div><div class="n">≥ $0.0125</div><p>A $0.10 por millón, el precio de Haiku 5.5 para prompts de hasta 100 mil tokens. Arriba de eso, más.</p></div>
-          <div><div class="t-label">Latencia observada</div><div class="n">4–13 s</div><p>Por pregunta. Buscando antes: 2 s.</p></div>
+          <div><div class="t-label">Tokens de entrada por pregunta</div><div class="n">415k</div><p>Contra ~2 mil buscando antes. 200 veces más.</p></div>
+          <div><div class="t-label">Costo por pregunta</div><div class="n">$0.208</div><p>El agente: $0.001. Arriba de 100 mil tokens, Haiku 5.5 cuesta 5 veces más por token.</p></div>
+          <div><div class="t-label">Latencia</div><div class="n">7.0 s</div><p>Por pregunta. Buscando antes, con el híbrido: 2 s.</p></div>
         </div>
-        <p class="run" data-step="2">10 de diciembre: 5 de 5 correctas, y a la sexta pregunta la llave contestó <span class="mono">402 Payment Required</span>. Meter todo funciona hasta que alguien paga la cuenta.</p>`,
+        <p class="run" data-step="2">Con 2,000: <b>18 de 18</b> correctas, a 21 centavos de dólar cada una.<br>Con 10,000: <span class="mono">error 400</span>. La ventana es de 1 millón de tokens; no cabe.</p>`,
       notes: `
         <p>Primera idea obvia: si no sé cuál definición necesita, le mando todas. Predigan antes de que les enseñe: con las dos mil métricas en el prompt, ¿qué pasa con la exactitud, el costo y la latencia?</p>
         <p class="dir">[Leer predicciones. Clic.]</p>
-        <p>Ciento veinticinco mil tokens por pregunta, sesenta veces lo que mandamos buscando antes. Al menos un centavo y cuarto por pregunta, y eso es el precio de abajo: Haiku cobra distinto arriba de cien mil tokens. Y entre cuatro y trece segundos por respuesta.</p>
+        <p>Cuatrocientos quince mil tokens por pregunta, doscientas veces lo que mandamos buscando antes. Casi veintiún centavos de dólar por pregunta, porque arriba de cien mil tokens Haiku cobra cinco veces más por token. El agente que vamos a ver al rato cuesta una décima de centavo. Y siete segundos por respuesta; la más lenta, trece.</p>
         <p class="dir">[Clic.]</p>
-        <p>Les cuento cómo me fue midiendo esto. Las primeras cinco, correctas. A la sexta, la API contestó 402: pago requerido. Se acabó el saldo. Lo mismo que nos pasó el sábado en vivo. Meter todo funciona, hasta que alguien paga la cuenta, y con diez mil métricas, seiscientos mil tokens, ni siquiera es seguro que quepa.</p>
-        <p class="dir">[Si ya se corrió completo con saldo (PLAN, pendiente): cambiar la frase del 402 por la exactitud y el costo medidos. ¿? al chat: "¿cuántas preguntas al día hace tu equipo? multiplícalo por 1.25 centavos".]</p>`,
+        <p>¿Y la exactitud? Dieciocho de dieciocho. Seamos honestos: meter todo funciona. Medí dieciocho de las veintiocho porque cada corrida me costaba, y a media medición la llave contestó 402, pago requerido, igual que el sábado en vivo. Pero eso es con dos mil. Con diez mil, la API ni siquiera lo intentó: error 400, el catálogo no cabe en un millón de tokens. O sea: con dos mil funciona si alguien paga la cuenta; con diez mil, ni pagando. Entonces hay que escoger qué mandar.</p>
+        <p class="dir">[¿? al chat: "¿cuántas preguntas al día hace tu equipo? multiplícalo por 21 centavos de dólar". Puente: antes de buscar, qué sí y qué no se busca.]</p>`,
     },
     {
       id: 'no-numeros',

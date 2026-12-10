@@ -10,7 +10,8 @@ Opciones: [--k 5] [--runs 2] [--questions R01,R05] [--golden caso/metrics/hidden
           [--no-thinking] [--trace] [--openai | --claude] [--model M] [--price-in X --price-out Y]
 
 stuff no busca: mete el catálogo completo en el prompt. Es la línea base cara. Con 2k son
-~125 mil tokens por pregunta; con 10k, ~640 mil. Córrelo una vez y con --runs 1: es la
+415 mil tokens por pregunta (~US$0.21 con Haiku 5.5: arriba de 100 mil tokens cuesta 5x, pasa
+--price-in 0.50 --price-out 2.50); con 10k no cabe en la ventana de 1 millón. Córrelo una vez y con --runs 1: es la
 demo del profesor, no un lab para 30 personas con la misma llave.
 
 Califica así (mismo marcador que las sesiones 01–03: exactitud, consenso, costo, latencia):

@@ -31,7 +31,7 @@ Nunca cortar: `ocultas`, `tu-buscador`, `agente-resultado`, `quien-fallo`. Si ha
 ## Números
 **Una sola tabla.** Todo número en una lámina sale de aquí. Si se vuelve a correr algo y cambia, se cambian juntas la tabla, la lámina y las notas.
 
-Catálogo: `caso/metrics/` · 90 métricas certificadas escritas a mano (`core.md`, SQL verificado) + cortes, variantes no certificadas y versiones obsoletas generadas (`generate_metrics.py`, semilla 20261212). 2k ≈ 124 mil tokens; 10k ≈ 636 mil tokens (estimado a 3.6 caracteres por token).
+Catálogo: `caso/metrics/` · 90 métricas certificadas escritas a mano (`core.md`, SQL verificado) + cortes, variantes no certificadas y versiones obsoletas generadas (`generate_metrics.py`, semilla 20261212). Completo en el prompt, con el SQL de referencia: 2k = **415 mil tokens** (medido); 10k ≈ 2.2 millones y las 90 certificadas ≈ 14 mil (estimados con los 2.03 caracteres por token que dio el 2k). La estimación anterior (124 mil y 636 mil) no contaba el SQL y suponía 3.6 caracteres por token.
 
 Preguntas: 28 visibles (`questions_04.jsonl`: 12 exactas, 11 paráfrasis, 5 ambiguas) y 8 ocultas (`hidden_04.jsonl`: 4 exactas, 4 paráfrasis). Las respuestas salen del SQL de la métrica certificada.
 
@@ -60,10 +60,14 @@ Por tipo, 2k visibles: BM25 exactas 83%, paráfrasis 91%, ambiguas 20% · embedd
 | ocultas | 2k | agente | 88% | 88% | $0.00114 | 6.1 s | 7,838 | 0 / 2 |
 | ocultas | 10k | híbrido | 62% | 94% | $0.00037 | 2.5 s | 1,974 | 4 / 2 |
 | ocultas | 10k | agente | 88% | 88% | $0.00115 | 6.0 s | 7,934 | 0 / 2 |
-| visibles | 2k | todo en el prompt | pendiente | | | | ~125 mil | |
-| visibles | 10k | todo en el prompt | pendiente | | | | ~640 mil | |
+| visibles (18 de 28) | 2k | todo en el prompt | 100% | — (1 corrida) | $0.208 | 7.0 s | 415,075 | 0 / 0 |
+| visibles (R01, rechazada) | 10k | todo en el prompt | no cabe | — | $0 (rechazada) | — | > 1 millón | error 400 |
 
-**Todo en el prompt, 2k:** la corrida del 10 dic llegó a 5 preguntas (5 de 5 correctas, de 3.7 a 12.7 s cada una) y se detuvo con 402: la llave sin saldo. Pendiente correrla completa con saldo.
+**Todo en el prompt, 2k:** 10 dic, 1 corrida, 18 de 28 preguntas (8 exactas, 7 paráfrasis, 3 ambiguas; escogidas antes de ver resultados, por presupuesto): R01, R02, R03, R05, R06, R07, R08, R10, R11, R12, R13, R17, R18, R20, R21, R23, R24, R25. 18 de 18 correctas, de 2.5 a 13.4 s cada una. Con una corrida no hay consenso que medir, y con 18 preguntas el 100% no se compara directo con las filas de 28. Costo total: $3.75. Las 28 costarían ~$5.83.
+
+**Todo en el prompt, 10k:** no corre. OpenRouter rechazó R01 con error 400, sin cobrar: `this endpoint's maximum context length is 1000000 tokens. however, you requested about 1158447 tokens (1154447 of text input, 4000 in the output)`. El 1.15 millón es la cuenta de OpenRouter; nuestra estimación es 2.2 millones. R05 y R21 no se corrieron: llevan el mismo catálogo.
+
+**Precio real arriba de 100 mil tokens:** $0.50 por millón de entrada y $2.50 de salida, 5× el precio base, sobre todo el prompt. Comprobado con el cobro: R01 costó $0.2088 y, con el precio base del `.env`, el script reportaba $0.0418. Para medir `stuff`: `--price-in 0.50 --price-out 2.50`.
 
 ### Lo que cuenta cada número
 - **Predicciones fallidas** (`PREDICCIONES.md`, escritas antes de correr): Claude esperaba BM25 fuerte en exactas y débil en paráfrasis, y embeddings al revés. Salió al revés: embeddings 92% en exactas y 46% en paráfrasis. Y esperaba al agente en 82%; sacó 96–100%.
@@ -85,7 +89,7 @@ Lo que los datos de hoy sostienen: con 10,000 métricas, un agente con grep (sin
 4. **Regularización**: los últimos 20 min para quien se siente atrás; los demás, bloque 2.
 
 ## Antes de clase
-- [ ] Recargar la llave (402 el 10 dic) y correr `todo en el prompt` 2k y 10k: `uv run sesiones/04/lab-rag/score_rag.py --retriever stuff --size 2k --runs 1` (y `--size 10k`). Llenar la tabla y la lámina `meter-todo`.
+- [x] Correr `todo en el prompt` 2k (18 de 28) y 10k (no cabe), llenar la tabla y la lámina `meter-todo` (10 dic).
 - [ ] Llave de clase con US$15–20 y límite de gasto.
 - [ ] Ensayo completo en una máquina limpia con Windows: `git pull`, `uv sync`, `build_index.py`, `score_retrieval.py` con los cuatro buscadores.
 - [ ] Mensaje al grupo el jueves: la tarea de casa (`uv sync` + `build_index.py`).
@@ -93,7 +97,7 @@ Lo que los datos de hoy sostienen: con 10,000 métricas, un agente con grep (sin
 
 ## Fuentes
 - Números: corridas de `sesiones/04/lab-rag/` del 9 y 10 dic 2026 (arriba).
-- Precios: Haiku 5.5, $0.10 por millón de tokens de entrada y $0.50 de salida (platform.claude.com/docs/en/about-claude/pricing, consultado el 5 dic 2026).
+- Precios: Haiku 5.5, $0.10 por millón de tokens de entrada y $0.50 de salida (platform.claude.com/docs/en/about-claude/pricing, consultado el 5 dic 2026). Prompts de 100 mil tokens o más: $0.50 y $2.50 (openrouter.ai/api/v1/models, `pricing.overrides` de `anthropic/claude-haiku-5.5`, consultado el 10 dic 2026, y cobro real).
 - BM25: Robertson y Zaragoza, "The Probabilistic Relevance Framework: BM25 and Beyond", *Foundations and Trends in Information Retrieval* 3(4), 2009.
 - Embeddings: `intfloat/multilingual-e5-small` (Wang et al., "Multilingual E5 Text Embeddings: A Technical Report", 2024).
 - Fusión: Cormack, Clarke y Büttcher, "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods", SIGIR 2009.
