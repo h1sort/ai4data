@@ -24,7 +24,7 @@ if llm.es_local():
     raise SystemExit(f'Tu .env apunta a un modelo local ({llm.MODEL}). Para estas mediciones usa el bloque de OpenRouter o Anthropic.')
 if not os.environ.get('LLM_PRECIO_ENTRADA') or not os.environ.get('LLM_PRECIO_SALIDA'):
     raise SystemExit('Pon LLM_PRECIO_ENTRADA y LLM_PRECIO_SALIDA en tu .env (Haiku 5.5: 0.10 y 0.50 por millón) para que salga el costo.')
-print(f'modelo {llm.MODEL} · {llm.BASE_URL}')
+print(f'modelo {llm.MODEL} · {llm.BASE}')
 
 Q = str(Path('caso') / 'metrics' / 'questions_04.jsonl')
 H = str(Path('caso') / 'metrics' / 'hidden_04.jsonl')
