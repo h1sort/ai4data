@@ -3,8 +3,12 @@
 los resultados en results/results.zip. Es para el profesor antes de clase, no para la sala.
 
 Uso (desde la raíz del repo, después de build_index.py):
-  uv run sesiones/04/lab-rag/measure_llm.py              # todo, ~US$5 con Haiku 5.5
-  uv run sesiones/04/lab-rag/measure_llm.py --skip-stuff-10k   # sin la demo de 640 mil tokens (~US$1)
+  uv run sesiones/04/lab-rag/measure_llm.py              # sin la demo de meter todo (~US$1 con Haiku 5.5)
+  uv run sesiones/04/lab-rag/measure_llm.py --with-stuff # + todo el catálogo de 2k en el prompt (~US$6 más)
+
+Meter todo el catálogo de 2k son 415 mil tokens por pregunta: arriba de 100 mil, Haiku 5.5
+cuesta $0.50 / $2.50 por millón (5× el precio base), ~$0.21 por pregunta. El de 10k
+(~2.2 millones de tokens) no cabe en la ventana de 1 millón y no se corre.
 
 Orden: primero una prueba de 2 preguntas. Si algo truena ahí, se detiene antes de gastar.
 """
@@ -17,7 +21,7 @@ sys.path.insert(0, str(ROOT / 'herramientas'))
 import llm  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--skip-stuff-10k', action='store_true')
+ap.add_argument('--with-stuff', action='store_true', help='agrega la demo de meter todo el catálogo de 2k (~US$6)')
 args = ap.parse_args()
 
 if llm.es_local():
@@ -41,9 +45,9 @@ for size in ('2k', '10k'):
         steps.append((f'RAG {r} · {size}', [G, '--retriever', r, '--size', size, '--runs', '2']))
     for r in ('hybrid', 'agent'):
         steps.append((f'RAG {r} · {size} · ocultas', [G, '--retriever', r, '--size', size, '--runs', '2', '--golden', H]))
-steps.append(('RAG stuff · 2k (todo el catálogo en el prompt)', [G, '--retriever', 'stuff', '--size', '2k', '--runs', '1']))
-if not args.skip_stuff_10k:
-    steps.append(('RAG stuff · 10k (todo el catálogo en el prompt)', [G, '--retriever', 'stuff', '--size', '10k', '--runs', '1']))
+if args.with_stuff:
+    steps.append(('RAG stuff · 2k (todo el catálogo en el prompt)',
+                  [G, '--retriever', 'stuff', '--size', '2k', '--runs', '1', '--price-in', '0.50', '--price-out', '2.50']))
 
 log = HERE / 'results' / 'measure_llm.log'
 log.parent.mkdir(exist_ok=True)
