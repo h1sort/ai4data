@@ -13,7 +13,7 @@ proveedor con OPENAI_API_KEY o ANTHROPIC_API_KEY, sin tocar las LLM_* del .env.
 OpenRouter (desde la sesión 03) va por las LLM_*: una sola llave para muchos modelos, y el
 nombre lleva el proveedor adelante, p. ej. anthropic/claude-haiku-5.5 u openai/gpt-6-luna.
 """
-import json, os, re, time, urllib.error, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 
@@ -138,19 +138,43 @@ def _post(body):
     req = urllib.request.Request(f'{BASE}/chat/completions', data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json',
                                           **({'Authorization': f'Bearer {KEY}'} if KEY else {})})
+    for intento in range(REINTENTOS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503) and intento < REINTENTOS:
+                espera = _espera(e, intento)
+                print(f'El proveedor respondió {e.code} (demasiadas peticiones o saturado). '
+                      f'Reintento {intento + 1}/{REINTENTOS} en {espera:.0f} s...', file=sys.stderr)
+                time.sleep(espera)
+                continue
+            _error_http(e)
+        except urllib.error.URLError as e:
+            if es_local():
+                raise SystemExit(f'No encuentro Ollama en {BASE}. Abre la app de Ollama (o corre: ollama serve) y vuelve a intentar.') from None
+            raise SystemExit(f'No pude conectar con {BASE}: {e.reason}') from None
+
+
+REINTENTOS = 5
+
+
+def _espera(e, intento):
     try:
-        with urllib.request.urlopen(req, timeout=600) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        if e.code == 404 and es_local():
-            raise SystemExit(f'Ollama no tiene el modelo {MODEL}. Descárgalo con:  ollama pull {MODEL}') from None
-        if e.code in (401, 403):
-            raise SystemExit(f'El proveedor rechazó la llave ({e.code}). Revisa la llave en tu .env.') from None
-        raise
-    except urllib.error.URLError as e:
-        if es_local():
-            raise SystemExit(f'No encuentro Ollama en {BASE}. Abre la app de Ollama (o corre: ollama serve) y vuelve a intentar.') from None
-        raise SystemExit(f'No pude conectar con {BASE}: {e.reason}') from None
+        return min(float((e.headers or {}).get('Retry-After', '')), 60)
+    except ValueError:
+        return min(2 ** (intento + 1), 60)
+
+
+def _error_http(e):
+    if e.code == 404 and es_local():
+        raise SystemExit(f'Ollama no tiene el modelo {MODEL}. Descárgalo con:  ollama pull {MODEL}') from None
+    if e.code in (401, 403):
+        raise SystemExit(f'El proveedor rechazó la llave ({e.code}). Revisa la llave en tu .env.') from None
+    if e.code == 429:
+        raise SystemExit(f'El proveedor sigue limitando las peticiones (429) tras {REINTENTOS} reintentos. '
+                         'Espera un minuto, baja --runs o --questions, o revisa tu saldo y límites.') from None
+    raise e
 
 
 ESQUEMA_RESPUESTA = {
