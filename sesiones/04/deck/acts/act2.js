@@ -72,6 +72,7 @@
         <p>Cuatrocientos quince mil tokens por pregunta, doscientas veces lo que mandamos buscando antes. Casi veintiún centavos de dólar por pregunta, porque arriba de cien mil tokens Haiku cobra cinco veces más por token. El agente que vamos a ver al rato cuesta una décima de centavo. Y siete segundos por respuesta; la más lenta, trece.</p>
         <p class="dir">[Clic.]</p>
         <p>¿Y la exactitud? Dieciocho de dieciocho. Seamos honestos: meter todo funciona. Medí dieciocho de las veintiocho porque cada corrida me costaba, y a media medición la llave contestó 402, pago requerido, igual que el sábado en vivo. Pero eso es con dos mil. Con diez mil, la API ni siquiera lo intentó: error 400, el catálogo no cabe en un millón de tokens. O sea: con dos mil funciona si alguien paga la cuenta; con diez mil, ni pagando. Entonces hay que escoger qué mandar.</p>
+        <p>Y una cosa práctica: esto no lo corran ustedes. Con la llave que les regalo, una sola pregunta con todo el catálogo se come su saldo completo. Ya está medido; los números son estos.</p>
         <p class="dir">[¿? al chat: "¿cuántas preguntas al día hace tu equipo? multiplícalo por 21 centavos de dólar". Puente: antes de buscar, qué sí y qué no se busca.]</p>`,
     },
     {

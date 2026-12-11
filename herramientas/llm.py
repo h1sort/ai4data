@@ -170,7 +170,11 @@ def _error_http(e):
     if e.code == 404 and es_local():
         raise SystemExit(f'Ollama no tiene el modelo {MODEL}. Descárgalo con:  ollama pull {MODEL}') from None
     if e.code in (401, 403):
-        raise SystemExit(f'El proveedor rechazó la llave ({e.code}). Revisa la llave en tu .env.') from None
+        raise SystemExit(f'El proveedor rechazó la llave ({e.code}). Revisa la llave en tu .env y que solo '
+                         'haya un LLM_BASE_URL, un LLM_MODEL y un LLM_API_KEY sin # (gana el primero).') from None
+    if e.code == 402:
+        raise SystemExit('Tu llave se quedó sin saldo (402, pago requerido). Si es la llave del curso, '
+                         'llegaste a su límite: avísale a Carlos. Si es tuya, recarga saldo con tu proveedor.') from None
     if e.code == 429:
         raise SystemExit(f'El proveedor sigue limitando las peticiones (429) tras {REINTENTOS} reintentos. '
                          'Espera un minuto, baja --runs o --questions, o revisa tu saldo y límites.') from None
