@@ -48,12 +48,14 @@
           <div data-step="1">
 <pre class="code">def search(self, query, k=10):
     k1, b, scores = self.k1, self.b, defaultdict(float)
-    for t in set(tokens(query)):        # cada palabra
-        for i in self.index.get(t, ()):  # cada métrica que la tiene
-            f = self.tfs[i][t]           # cuántas veces
+    for t in set(tokens(query)):        # cada palabra de la pregunta
+        for i in self.index.get(t, ()):  # cada métrica que la contiene
+            f = self.tfs[i][t]           # cuántas veces aparece ahí
+            # b: castiga a las métricas más largas que el promedio
             norm = 1 - b + b * self.lens[i] / self.avg
+            # rareza (idf) × repetición que se satura (k1)
             scores[i] += self.idf[t] * f * (k1 + 1) / (f + k1 * norm)
-    return top_k(scores, k)</pre>
+    return top_k(scores, k)              # las k con más puntos</pre>
             <p class="t-small dim" style="margin-top:14px">Completo en <span class="mono">sesiones/04/lab-rag/search.py</span>, unas 40 líneas.</p>
           </div>
         </div>`,
