@@ -23,7 +23,7 @@
     #s-apuesta .ap .box { font-size: 32px; line-height: 1.35; }
     #s-apuesta .ap .q { font-size: 44px; font-weight: 500; margin: 12px 0 20px; }
     #s-lab-buscar .lb { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 56px; }
-    #s-lab-buscar pre.code { font-size: 21px; white-space: pre-wrap; word-break: break-all; margin-bottom: 22px; }
+    #s-lab-buscar pre.code { font-size: 20px; white-space: pre-wrap; word-break: break-all; margin-bottom: 14px; }
     #s-lab-buscar ul { margin: 0; padding-left: 36px; }
     #s-lab-buscar li { font-size: 29px; line-height: 1.35; margin-bottom: 16px; }
     #s-resultado-buscar .take, #s-ocultas .take { margin-top: 44px; font-size: 40px; line-height: 1.3; max-width: 1600px; border-left: 3px solid var(--accent); padding-left: 32px; }
@@ -154,6 +154,11 @@ Estado: certificada</pre>
         ${Timer.html(10)}
         <div class="lb">
           <div>
+            <div class="t-label accent" style="margin-bottom:10px">1 · Prepara, una vez (descarga ~470 MB)</div>
+<pre class="code">git pull
+uv sync
+uv run sesiones/04/lab-rag/build_index.py --size 2k</pre>
+            <div class="t-label accent" style="margin:6px 0 10px">2 · Mide · BM25 ya corre mientras baja el modelo</div>
 <pre class="code">uv run sesiones/04/lab-rag/score_retrieval.py --retriever bm25 --size 2k</pre>
 <pre class="code">uv run sesiones/04/lab-rag/score_retrieval.py --retriever embeddings --size 2k</pre>
 <pre class="code">uv run sesiones/04/lab-rag/score_retrieval.py --retriever bm25 --size 2k --questions R07,R21 --trace</pre>
@@ -168,7 +173,7 @@ Estado: certificada</pre>
       notes: `
         <p>Diez minutos. Esto no necesita llave: todo corre en su laptop. Corran BM25 y embeddings sobre el catálogo de 2k. El acierto arroba cinco cuenta una pregunta si las métricas esperadas están entre las cinco que trajo el buscador.</p>
         <p>Con --trace ven las cinco que trajo. Prueben R07 y R21: una que falla con BM25 y otra que falla con los dos.</p>
-        <p class="dir">[Si alguien no tiene el índice: que corra solo BM25 y siga el de embeddings en mi pantalla. Si falta sentence-transformers: uv sync. Correrlo yo en pantalla a los 3 minutos.]</p>
+        <p class="dir">[Primero el bloque 1: git pull, uv sync y build_index (en mi laptop, 49 s con la descarga). Mientras baja el modelo, BM25 ya corre. "No hay índice": falta build_index. "Falta sentence-transformers": falta uv sync. Con conexión lenta: solo BM25 y embeddings en mi pantalla; la descarga termina en la pausa. Correrlo yo en pantalla a los 3 minutos.]</p>
         <p class="dir">[A los 8 min: pedir los números al chat. Deben salir BM25 75% y embeddings 61%.]</p>`,
     },
     {
