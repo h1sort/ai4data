@@ -21,7 +21,7 @@ Misma regla que la sesión 03: mismo modelo (Haiku 5.5), mismas preguntas, una s
 | 2 | El diccionario ya no cabe: 90 → 2k → 10k, meterlo todo (predicción + demo), no busques números | `crece` `meter-todo` `no-numeros` | teoría + demo | 20 |
 | 3 | Palabras contra significado: BM25 en 40 líneas, embeddings, cada métrica es un pedazo, predicción, lab, resultado, las preguntas que no escribiste | `bm25` `embeddings` `pedazos` `apuesta` `lab-buscar` `resultado-buscar` `ocultas` | teoría + **lab** | 38 |
 | | pausa | `pausa` | | 10 |
-| 4 | Gánale al buscador (lab de alumnos, tabla en el chat) · híbrido | `tu-buscador` `hibrido` | **lab** | 25 |
+| 4 | Gánale al buscador (lab de alumnos, tabla en el chat) · una versión · híbrido | `tu-buscador` `una-version` `hibrido` | **lab** | 30 |
 | 5 | Las ambiguas: ninguna búsqueda trae las dos · el agente con grep (demo con `--trace`) · resultado a 10k | `ambiguas` `agente` `agente-demo` `agente-resultado` | teoría + demo | 28 |
 | 6 | De punta a punta: −20 días · ¿falló la búsqueda o el modelo? · marcador | `menos-20` `quien-fallo` `marcador` | cierre del argumento | 17 |
 | 7 | Bucle abierto y cerrado (una lámina) · entregable · siguiente | `bucle` `entregable` `siguiente` | cierre | 10 |
@@ -46,6 +46,16 @@ BM25, embeddings e híbrido: laptop de Carlos, 10 dic. Agente: Haiku 5.5 por Ope
 | Agente con grep | 96% | 100% | 100% | 100% | $0.00077 | 3.8 s |
 
 Por tipo, 2k visibles: BM25 exactas 83%, paráfrasis 91%, ambiguas 20% · embeddings 92% / 46% / 20% · híbrido 83% / 82% / 20% · agente 100% / 91% / 100%. El agente hace 4.4 llamadas a herramientas por pregunta.
+
+### mine.py de ejemplo (lámina `una-version`)
+Plurales (recorta "es" final si la palabra tiene más de 5 letras, "s" si más de 3) y sin obsoletas (pide 3k, filtra, devuelve k). BM25, determinista, 12 dic.
+
+| Acierto @5 | BM25 base | mine.py |
+|---|---|---|
+| 2k visibles | 75% | 89% (exactas 100%, paráfrasis 91%, ambiguas 60%) |
+| 2k ocultas | 38% | 50% (exactas 75%, paráfrasis 25%) |
+| 10k visibles | 71% | 86% |
+| 10k ocultas | 25% | 38% (paráfrasis 0%) |
 
 ### De punta a punta · marcador (Haiku 5.5, `prompts/rag.md`, 2 corridas por pregunta)
 | Preguntas | Catálogo | Buscador | Exactitud | Consenso | Costo por respuesta | Latencia | Tokens de entrada | Fallas: búsqueda / modelo |

@@ -9,6 +9,9 @@
     #s-tu-buscador ol { margin: 0; padding-left: 40px; }
     #s-tu-buscador li { font-size: 28px; line-height: 1.35; margin-bottom: 14px; }
     #s-tu-buscador .rule { font-size: 28px; color: var(--dim); border-left: 3px solid var(--accent); padding-left: 22px; margin-top: 20px; line-height: 1.35; }
+    #s-una-version .uv { display: grid; grid-template-columns: minmax(0, 1fr) 760px; gap: 56px; align-items: start; }
+    #s-una-version pre.code { font-size: 19px; white-space: pre; }
+    #s-una-version .take { margin-top: 32px; font-size: 34px; border-left: 3px solid var(--accent); padding-left: 32px; max-width: 1650px; line-height: 1.3; }
     #s-hibrido .hb { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
     #s-hibrido .f { font-family: var(--mono); font-size: 44px; margin: 18px 0 26px; }
     #s-hibrido ul.bullets li { font-size: 30px; margin-bottom: 20px; }
@@ -59,6 +62,52 @@
         <p>Les dejo ideas, en el orden en que yo las probaría. Plurales primero: es la falla más común. Luego, las obsoletas: nunca son la respuesta. Sinónimos, con cuidado: si escriben "billetes significa efectivo" porque saben que la R21 lo necesita, se están ajustando a la prueba. Que sean sinónimos que pondrían para cualquier pregunta. Y quien tenga el índice, que mezcle con embeddings.</p>
         <p>Una idea a la vez, y midan cada una. Al final, las ocultas. Peguen en el chat las dos cifras: visibles y ocultas.</p>
         <p class="dir">[A los 5 min, mostrar en pantalla la versión de plurales (3 líneas en tokens: t[:-2] si termina en 'es', t[:-1] si en 's'). A los 15 min, tabla del chat: ¿quién subió en visibles y bajó en ocultas? Ese es el ejemplo para comentar. Las ocultas son públicas: el que las use para afinar ya no tiene set oculto.]</p>`,
+    },
+    {
+      id: 'una-version',
+      title: 'Una versión: plurales y sin obsoletas',
+      time: 300,
+      particles: { shape: 'beam', opacity: 0.1 },
+      html: `
+        <div class="t-label">mine.py · dos cambios, medidos uno a uno</div>
+        <h2 class="t-title">Una versión: plurales y sin obsoletas</h2>
+        <div class="uv">
+<pre class="code">def stem(text):                      # quita plurales
+    out = []
+    for t in search.tokens(text):    # cada palabra, sin acentos
+        if t.endswith('es') and len(t) > 5:
+            t = t[:-2]               # reactivados → reactivad
+        elif t.endswith('s') and len(t) > 3:
+            t = t[:-1]               # nuevos → nuevo
+        out.append(t)
+    return ' '.join(out)             # texto listo para BM25
+
+def build(catalog, texts):
+    # el mismo stem al catálogo y a la pregunta
+    bm = search.BM25([stem(t) for t in texts])
+    def find(question, k):
+        hits = bm.search(stem(question), k * 3)  # pide 15
+        hits = [i for i in hits                  # tira obsoletas
+                if catalog[i]['status'] != 'obsoleta']
+        return hits[:k]              # se queda con 5
+    return find</pre>
+          <div data-step="1">
+            ${window.tableHTML([
+              ['2k visibles', '75%', '<span class="hi">89%</span>'],
+              ['2k ocultas', '38%', '50%'],
+              ['10k visibles', '71%', '<span class="hi">86%</span>'],
+              ['10k ocultas', '25%', '38%'],
+            ], ['Acierto @5', 'BM25 base', 'mine.py'])}
+          </div>
+        </div>
+        <p class="take" data-step="2">Arregla la ortografía, no el significado: las paráfrasis ocultas siguen en 25% (2k). "Billetes y monedas" nunca va a encontrar "efectivo" contando palabras.</p>`,
+      notes: `
+        <p>Les enseño una versión, la mía. Dos cambios. Primero, plurales: recorto la "es" o la "s" final, en la pregunta y en el catálogo, así "reactivados" y "reactivado" quedan iguales. Segundo, pido quince resultados, tiro las obsoletas y me quedo con cinco.</p>
+        <p class="dir">[Clic.]</p>
+        <p>En mis preguntas, de setenta y cinco a ochenta y nueve. Catorce puntos. En las ocultas, de treinta y ocho a cincuenta.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Sube, pero miren dónde no sube: las paráfrasis ocultas siguen en veinticinco. Recortar plurales arregla la ortografía, no el significado. "Billetes y monedas" no comparte una sola letra útil con "efectivo". Para eso necesitamos algo que entienda significado, y eso nos lleva a juntar los dos buscadores.</p>
+        <p class="dir">[¿? al chat: "¿quién pasó de 50% en las ocultas, y con qué cambio?"]</p>`,
     },
     {
       id: 'hibrido',
