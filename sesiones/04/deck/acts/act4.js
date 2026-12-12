@@ -15,7 +15,8 @@
     #s-hibrido .hb { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
     #s-hibrido .f { font-family: var(--mono); font-size: 44px; margin: 18px 0 26px; }
     #s-hibrido ul.bullets li { font-size: 30px; margin-bottom: 20px; }
-    #s-hibrido .take { margin-top: 40px; font-size: 40px; line-height: 1.3; border-left: 3px solid var(--accent); padding-left: 32px; max-width: 1600px; }
+    #s-hibrido pre.hb-cmd { font-size: 20px; white-space: pre-wrap; word-break: break-all; margin-top: 26px; max-width: 1680px; }
+    #s-hibrido .take { margin-top: 28px; font-size: 40px; line-height: 1.3; border-left: 3px solid var(--accent); padding-left: 32px; max-width: 1600px; }
   `);
 
   Deck.act(4, 'Gánale al buscador', [
@@ -134,7 +135,8 @@ def build(catalog, texts):
             ], ['Catálogo 2k', 'Visibles', 'Ocultas'])}
           </div>
         </div>
-        <p class="take" data-step="2">No ganó en mis preguntas. Ganó en las que no escribí.</p>`,
+        <p class="take" data-step="2">No ganó en mis preguntas. Ganó en las que no escribí.</p>
+<pre class="code hb-cmd">uv run sesiones/04/lab-rag/score_retrieval.py --retriever hybrid --size 2k --golden caso/metrics/hidden_04.jsonl</pre>`,
       notes: `
         <p>El tercer buscador es el que usa casi todo el mundo en producción: los dos juntos. BM25 trae cincuenta, embeddings trae cincuenta, y cada lista vota: uno entre sesenta más la posición. La que sale alto en las dos, gana.</p>
         <p class="dir">[Clic.]</p>
