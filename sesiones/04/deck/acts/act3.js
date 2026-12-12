@@ -144,10 +144,12 @@ Estado: certificada</pre>
       id: 'lab-buscar',
       title: 'Lab · mide los dos buscadores',
       time: 600,
+      label: 'Lab · 10 min',
       particles: { shape: 'rain', opacity: 0.12 },
       html: `
         <div class="t-label">Lab · 10 min · sin llave, todo corre en tu laptop</div>
         <h2 class="t-title">Mide los dos buscadores</h2>
+        ${Timer.html(10)}
         <div class="lb">
           <div>
 <pre class="code">uv run sesiones/04/lab-rag/score_retrieval.py --retriever bm25 --size 2k</pre>

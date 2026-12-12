@@ -33,10 +33,12 @@
       id: 'tu-buscador',
       title: 'Lab · gánale al buscador',
       time: 1200,
+      label: 'Lab · 20 min',
       particles: { shape: 'beam', opacity: 0.12 },
       html: `
         <div class="t-label">Lab · 20 min · tabla en el chat</div>
         <h2 class="t-title">Gánale al buscador</h2>
+        ${Timer.html(20)}
         <div class="lb">
           <div>
 <pre class="code">uv run sesiones/04/lab-rag/score_retrieval.py --retriever mine --size 2k --trace</pre>
