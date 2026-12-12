@@ -8,7 +8,7 @@ Clase de 3 horas, sábado 12 de diciembre de 2026, 11:00. Contenido planeado: **
 Misma regla que la sesión 03: mismo modelo (Haiku 5.5), mismas preguntas, una sola palanca. La palanca de hoy es *qué definiciones entran al contexto*. El catálogo de métricas crece de 90 a 2,000 y a 10,000, y cuatro buscadores compiten: BM25 (palabras), embeddings (significado), híbrido (los dos) y un agente con grep (busca, lee y vuelve a buscar).
 
 ## Lo que viene de la sesión 03 (de la transcripción y la revisión)
-- **Números dichos mal en vivo** (lámina `erratas`, 2 min): v0 sacó 56%, no 50%; v1 usa 1,688 tokens de entrada (en vivo se dijo 1,968); v2 sí subió el consenso (94% → 97%) aunque no la exactitud. Regla desde hoy: los números se leen de la tabla de este plan, no de memoria.
+- **Números dichos mal en vivo** (lámina eliminada el 12 dic por tiempo): v0 sacó 56%, no 50%; v1 usa 1,688 tokens de entrada (en vivo se dijo 1,968); v2 sí subió el consenso (94% → 97%) aunque no la exactitud. Regla desde hoy: los números se leen de la tabla de este plan, no de memoria.
 - **La llave se quedó sin saldo en vivo** (lab 3, "payment required"). Volvió a pasar el 10 de diciembre midiendo esta sesión (402 en la demo de meter todo el catálogo). Antes de clase: llave de clase con US$15–20 y límite de gasto. Un lab completo de 30 personas con el agente cuesta ~US$1 (28 preguntas × $0.001 × 30).
 - **Databricks improvisado al final**: no se repite. Lo que sobra va al banco de bloques.
 - **Alumnos perdidos** (Andrés y otro en el chat): una pregunta de comprensión al chat después de cada concepto (`¿?` en las notas) y la sesión de regularización si Carlos la agenda.
@@ -17,7 +17,7 @@ Misma regla que la sesión 03: mismo modelo (Haiku 5.5), mismas preguntas, una s
 ## Orden de la clase
 | # | Bloque | Láminas | Tipo | Min |
 |---|---|---|---|---|
-| 1 | Apertura: recuerda (3 preguntas), erratas de la 03, hoy | `portada` `recuerda` `erratas` `hoy` | apertura | 12 |
+| 1 | Apertura: recuerda (3 preguntas), hoy | `portada` `recuerda` `hoy` | apertura | 10 |
 | 2 | El diccionario ya no cabe: 90 → 2k → 10k, meterlo todo (predicción + demo), no busques números | `crece` `meter-todo` `no-numeros` | teoría + demo | 20 |
 | 3 | Palabras contra significado: BM25 en 40 líneas, embeddings, cada métrica es un pedazo, predicción, lab, resultado, las preguntas que no escribiste | `bm25` `embeddings` `pedazos` `apuesta` `lab-buscar` `resultado-buscar` `ocultas` | teoría + **lab** | 38 |
 | | pausa | `pausa` | | 10 |

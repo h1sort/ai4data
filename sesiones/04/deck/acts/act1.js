@@ -13,7 +13,7 @@ window.agentSVG = (on) => {
 };
 window.agentBadge = (on, fwd) => `<div class="agent-mini">${window.agentSVG(on)}<div><div class="part">${on}</div><div class="fwd">${fwd}</div></div></div>`;
 
-// Act 1 · Apertura: portada, recuerda, erratas de la sesión 03, hoy.
+// Act 1 · Apertura: portada, recuerda, hoy.
 (() => {
   Deck.css(`
     .agent { display: block; width: 100%; height: auto; overflow: visible; }
@@ -48,13 +48,6 @@ window.agentBadge = (on, fwd) => `<div class="agent-mini">${window.agentSVG(on)}
     #s-recuerda .rc li { counter-increment: q; display: grid; grid-template-columns: 90px 1fr; padding: 28px 0; border-top: 2px solid var(--hair); font-size: 46px; line-height: 1.2; letter-spacing: -0.01em; }
     #s-recuerda .rc li:last-child { border-bottom: 2px solid var(--hair); }
     #s-recuerda .rc li::before { content: counter(q); font-family: var(--mono); font-size: 30px; color: var(--accent); padding-top: 12px; }
-
-    #s-erratas table { border-collapse: collapse; width: 100%; max-width: 1600px; font-size: 34px; }
-    #s-erratas th { font-family: var(--mono); font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 400; text-align: left; padding: 0 24px 14px 0; }
-    #s-erratas td { border-top: 2px solid var(--hair); padding: 22px 24px 22px 0; vertical-align: top; }
-    #s-erratas td.said { color: var(--faint); text-decoration: line-through; text-decoration-thickness: 2px; }
-    #s-erratas td.ok { color: var(--fg); font-weight: 500; }
-    #s-erratas .rule { margin-top: 48px; font-size: 40px; border-left: 3px solid var(--accent); padding-left: 32px; max-width: 1500px; }
 
     #s-hoy .hy { list-style: none; padding: 0; margin: 0; max-width: 1600px; }
     #s-hoy .hy li { display: grid; grid-template-columns: 90px 1fr 200px; padding: 15px 0; border-top: 2px solid var(--hair); font-size: 38px; align-items: baseline; }
@@ -104,26 +97,6 @@ window.agentBadge = (on, fwd) => `<div class="agent-mini">${window.agentSVG(on)}
         <p class="dir">[Esperar. Clic.]</p>
         <p>Y cuando hay dos definiciones y la pregunta no dice cuál, ¿qué hace v3?</p>
         <p class="dir">[Leer tres o cuatro. Las respuestas: 1) las preguntas las escribió quien escribió el prompt; 2) de la pregunta, no del modelo; 3) pregunta en lugar de escoger. Las tres regresan hoy: la 1 en "ocultas", la 2 y la 3 en "ambiguas".]</p>`,
-    },
-    {
-      id: 'erratas',
-      title: 'Lo que dije mal el sábado',
-      time: 120,
-      particles: { shape: 'pages', opacity: 0.12 },
-      html: `
-        <div class="t-label">Sesión 03 · fe de erratas</div>
-        <h2 class="t-title">Lo que dije mal el sábado</h2>
-        <table>
-          <tr><th></th><th>Dije</th><th>Es</th></tr>
-          <tr><td>Exactitud de v0</td><td class="said">50%</td><td class="ok">56%</td></tr>
-          <tr><td>Tokens de entrada de v1</td><td class="said">1,968</td><td class="ok">1,688</td></tr>
-          <tr><td>Few-shot (v2)</td><td class="said">no ayudó en nada</td><td class="ok">misma exactitud, consenso de 94% a 97%</td></tr>
-        </table>
-        <p class="rule" data-step="1">En un curso sobre medir, los números se leen de una tabla, no de memoria. Desde hoy, todos salen de <span class="mono">sesiones/04/PLAN.md</span>.</p>`,
-      notes: `
-        <p>Tres números que dije mal el sábado. La exactitud de v0 fue cincuenta y seis, no cincuenta. v1 usa 1,688 tokens de entrada. Y dije que few-shot no ayudó en nada: no movió la exactitud, pero sí subió el consenso, de noventa y cuatro a noventa y siete.</p>
-        <p class="dir">[Clic.]</p>
-        <p>Es justo lo que les pido a ustedes: en un curso sobre medir, el número sale de una tabla. Hoy todos los números de las láminas salen del PLAN de la sesión, y si alguno no cuadra, me lo dicen.</p>`,
     },
     {
       id: 'hoy',
