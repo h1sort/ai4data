@@ -1,0 +1,2 @@
+-- stg_clientes · una fila por cliente del caso.
+-- Columnas: cliente, region, segmento, fecha_alta

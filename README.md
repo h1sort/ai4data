@@ -48,6 +48,7 @@ Todos los comandos del curso se corren desde la carpeta `ai4data` con `uv run`, 
 | 02 · Elegir modelo para datos: costo, contexto y exactitud | [h1sort.com/ai4data/02](https://h1sort.com/ai4data/02/) | [sesiones/02](sesiones/02/) |
 | 03 · LLMs vía chat e ingeniería de prompts para datos | (pronto) | [sesiones/03](sesiones/03/) |
 | 04 · Introducción a RAG con LLMs para datos | (pronto) | [sesiones/04](sesiones/04/) |
+| 05 · LLMs vía copilotos en entornos de datos | (pronto) | [sesiones/05](sesiones/05/) |
 
 - `caso/`: los datos del caso (comercio ficticio: transacciones, clientes y su diccionario) y los sets dorados, con cada respuesta verificada en Python y SQL.
 - `herramientas/`: cliente mínimo para cualquier API compatible con OpenAI (Ollama, OpenAI, Anthropic) y el script que publica la copia web.

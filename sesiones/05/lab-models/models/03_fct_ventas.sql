@@ -1,0 +1,2 @@
+-- fct_ventas · una fila por transacción, con la región y el segmento de su cliente.
+-- Columnas: id, fecha, mes, cliente, region, segmento, comercio, metodo, total_con_iva, total_sin_iva

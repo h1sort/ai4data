@@ -1,0 +1,3 @@
+-- dim_clientes · una fila por cliente.
+-- Columnas: cliente, region, segmento, fecha_alta, compras, monto_con_iva, primera_compra,
+--           dias_a_primera_compra, activo_finanzas, activo_marketing

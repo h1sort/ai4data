@@ -1,0 +1,2 @@
+-- ventas_mensuales · una fila por mes ('2026-01' … '2026-06').
+-- Columnas: mes, transacciones, monto_con_iva, monto_sin_iva
